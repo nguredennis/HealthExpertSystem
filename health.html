@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health Expert System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: none;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #2ecc71;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+            transform: scale(1.03);
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f4f9f9;
+            text-align: left;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #777;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🧠 Health Expert System</h1>
+    <p class="subtitle">Enter symptoms separated by commas</p>
+
+    <textarea id="symptoms" rows="4" placeholder="e.g. fever, headache, cough"></textarea>
+    <button onclick="diagnose()">Get Diagnosis</button>
+
+    <div id="result"></div>
+
+    <footer>
+        <p><strong>Disclaimer:</strong> This system provides general health information and is not a substitute for professional medical advice.</p>
+        <p>&copy; 2026 Health Expert System</p>
+    </footer>
+</div>
+
+<script>
+    const rules = [
+        { symptoms: ["fever","cough","fatigue"], diagnosis: "Possible Flu", advice: "Rest and drink fluids." },
+        { symptoms: ["fever","rash","joint pain"], diagnosis: "Possible Dengue", advice: "Seek medical care." },
+        { symptoms: ["headache","stiff neck","sensitivity to light"], diagnosis: "Possible Meningitis", advice: "Emergency care needed." },
+        { symptoms: ["vomiting","fatigue","nausea"], diagnosis: "Possible Pregnancy", advice: "Visit a clinic for testing." },
+        { symptoms: ["fever","chills","sweating"], diagnosis: "Possible Malaria", advice: "Get tested immediately." },
+        { symptoms: ["sneezing","runny nose","sore throat"], diagnosis: "Common Cold", advice: "Rest and stay warm." }
+    ];
+
+    function diagnose() {
+    const input = document.getElementById("symptoms").value;
+    const userSymptoms = input.split(",").map(s => s.trim().toLowerCase());
+
+    let bestMatch = null;
+    let highestScore = 0;
+
+    rules.forEach(rule => {
+        const matchedSymptoms = rule.symptoms.filter(symptom =>
+            userSymptoms.includes(symptom)
+        );
+
+        const score = matchedSymptoms.length / rule.symptoms.length;
+
+        if (score > highestScore) {
+            highestScore = score;
+            bestMatch = rule;
+        }
+    });
+
+    const resultDiv = document.getElementById("result");
+
+    if (bestMatch && highestScore > 0) {
+        const percentage = Math.round(highestScore * 100);
+
+        resultDiv.innerHTML = `
+            <strong>Possible Diagnosis:</strong> ${bestMatch.diagnosis}<br>
+            <strong>Match Confidence:</strong> ${percentage}%<br>
+            <strong>Advice:</strong> ${bestMatch.advice}
+        `;
+    } else {
+        resultDiv.innerHTML = `
+            <strong>No match found.</strong><br>
+            Please consult a healthcare professional.
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
